@@ -38,6 +38,29 @@ app.get('/health', (req, res) => {
   res.json({ status: 'OK', message: 'InvTrack Pro API Server is running.' });
 });
 
+// Database Diagnostic Endpoint
+app.get('/api/test-db', async (req, res) => {
+  const db = require('./config/db');
+  const rawUrl = process.env.DATABASE_URL || 'NOT_SET';
+  const maskedUrl = rawUrl.replace(/:[^:@]+@/, ':****@');
+  try {
+    const result = await db.query('SELECT NOW() as time, count(*) as count FROM users');
+    res.json({
+      status: 'CONNECTED',
+      database: maskedUrl,
+      time: result.rows[0].time,
+      user_count: result.rows[0].count
+    });
+  } catch (err) {
+    res.status(500).json({
+      status: 'DB_ERROR',
+      database: maskedUrl,
+      error_message: err.message,
+      error_code: err.code
+    });
+  }
+});
+
 // API Routes (mounted on /api and root fallback for serverless rewrites)
 app.use('/api', apiRoutes);
 app.use('/', apiRoutes);

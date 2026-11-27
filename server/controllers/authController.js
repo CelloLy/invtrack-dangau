@@ -68,7 +68,9 @@ exports.login = async (req, res) => {
     });
   } catch (err) {
     console.error('Login error:', err);
-    res.status(500).json({ message: 'Terjadi kesalahan pada server.' });
+    res.status(500).json({ 
+      message: err.message ? `Kesalahan database: ${err.message}` : 'Terjadi kesalahan pada server.' 
+    });
   }
 };
 
