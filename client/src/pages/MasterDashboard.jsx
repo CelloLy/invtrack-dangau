@@ -1023,7 +1023,7 @@ const MasterDashboard = () => {
           </div>
 
           {/* Riwayat Mutasi Barang Masuk & Keluar Terkini */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '20px' }}>
+          <div className="dashboard-two-col-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: '20px' }}>
             {/* Riwayat Barang Masuk */}
             <div style={{ padding: '0', overflow: 'hidden', border: '2px solid #0f172a', borderRadius: '12px', backgroundColor: '#ffffff', boxShadow: '0 4px 12px rgba(15, 23, 42, 0.08)' }}>
               <div style={{ padding: '14px 20px', borderBottom: '2px solid #0f172a', display: 'flex', alignItems: 'center', justifyContent: 'space-between', backgroundColor: '#f8fafc' }}>
@@ -1035,29 +1035,31 @@ const MasterDashboard = () => {
                   Lihat Semua &rarr;
                 </Link>
               </div>
-              <table className="data-table" style={{ margin: 0, width: '100%', borderCollapse: 'collapse' }}>
-                <thead>
-                  <tr style={{ background: '#0f172a', borderBottom: '2.5px solid #d4af37' }}>
-                    <th style={{ color: '#ffffff', fontSize: '11.5px', fontWeight: 800 }}>No. Dokumen</th>
-                    <th style={{ color: '#ffffff', fontSize: '11.5px', fontWeight: 800 }}>Tanggal</th>
-                    <th style={{ color: '#ffffff', fontSize: '11.5px', fontWeight: 800 }}>Gudang</th>
-                    <th style={{ color: '#ffffff', fontSize: '11.5px', fontWeight: 800 }}>Supplier</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {filteredReceipts.slice(0, 4).map((gr) => (
-                    <tr key={gr.id} style={{ borderBottom: '1.5px solid #e2e8f0' }}>
-                      <td style={{ color: '#0f172a', fontSize: '12.5px', fontWeight: 700 }}>{gr.gr_number}</td>
-                      <td style={{ fontSize: '12.5px', color: '#475569', fontWeight: 600 }}>{new Date(gr.receipt_date || Date.now()).toLocaleDateString('id-ID')}</td>
-                      <td style={{ fontSize: '12.5px', color: '#0f172a', fontWeight: 700 }}>{gr.warehouse_code}</td>
-                      <td style={{ fontSize: '12.5px', color: '#334155', fontWeight: 600 }}>{gr.supplier_name || '-'}</td>
+              <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch', width: '100%' }}>
+                <table className="data-table" style={{ margin: 0, width: '100%', borderCollapse: 'collapse', minWidth: '450px' }}>
+                  <thead>
+                    <tr style={{ background: '#0f172a', borderBottom: '2.5px solid #d4af37' }}>
+                      <th style={{ color: '#ffffff', fontSize: '11.5px', fontWeight: 800 }}>No. Dokumen</th>
+                      <th style={{ color: '#ffffff', fontSize: '11.5px', fontWeight: 800 }}>Tanggal</th>
+                      <th style={{ color: '#ffffff', fontSize: '11.5px', fontWeight: 800 }}>Gudang</th>
+                      <th style={{ color: '#ffffff', fontSize: '11.5px', fontWeight: 800 }}>Supplier</th>
                     </tr>
-                  ))}
-                  {filteredReceipts.length === 0 && (
-                    <tr><td colSpan="4" style={{ textAlign: 'center', padding: '20px', color: '#94a3b8', fontWeight: 600 }}>Belum ada data barang masuk.</td></tr>
-                  )}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {filteredReceipts.slice(0, 4).map((gr) => (
+                      <tr key={gr.id} style={{ borderBottom: '1.5px solid #e2e8f0' }}>
+                        <td style={{ color: '#0f172a', fontSize: '12.5px', fontWeight: 700 }}>{gr.gr_number}</td>
+                        <td style={{ fontSize: '12.5px', color: '#475569', fontWeight: 600 }}>{new Date(gr.receipt_date || Date.now()).toLocaleDateString('id-ID')}</td>
+                        <td style={{ fontSize: '12.5px', color: '#0f172a', fontWeight: 700 }}>{gr.warehouse_code}</td>
+                        <td style={{ fontSize: '12.5px', color: '#334155', fontWeight: 600 }}>{gr.supplier_name || '-'}</td>
+                      </tr>
+                    ))}
+                    {filteredReceipts.length === 0 && (
+                      <tr><td colSpan="4" style={{ textAlign: 'center', padding: '20px', color: '#94a3b8', fontWeight: 600 }}>Belum ada data barang masuk.</td></tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
             </div>
 
             {/* Riwayat Barang Keluar */}
@@ -1071,18 +1073,19 @@ const MasterDashboard = () => {
                   Lihat Semua &rarr;
                 </Link>
               </div>
-              <table className="data-table" style={{ margin: 0, width: '100%', borderCollapse: 'collapse' }}>
-                <thead>
-                  <tr style={{ background: '#0f172a', borderBottom: '2.5px solid #d4af37' }}>
-                    <th style={{ color: '#ffffff', fontSize: '11.5px', fontWeight: 800 }}>No. Dokumen</th>
-                    <th style={{ color: '#ffffff', fontSize: '11.5px', fontWeight: 800 }}>Tanggal</th>
-                    <th style={{ color: '#ffffff', fontSize: '11.5px', fontWeight: 800 }}>Gudang</th>
-                    <th style={{ color: '#ffffff', fontSize: '11.5px', fontWeight: 800 }}>Tujuan Outlet</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {filteredIssues.slice(0, 4).map((gi) => (
-                    <tr key={gi.id} style={{ borderBottom: '1.5px solid #e2e8f0' }}>
+              <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch', width: '100%' }}>
+                <table className="data-table" style={{ margin: 0, width: '100%', borderCollapse: 'collapse', minWidth: '450px' }}>
+                  <thead>
+                    <tr style={{ background: '#0f172a', borderBottom: '2.5px solid #d4af37' }}>
+                      <th style={{ color: '#ffffff', fontSize: '11.5px', fontWeight: 800 }}>No. Dokumen</th>
+                      <th style={{ color: '#ffffff', fontSize: '11.5px', fontWeight: 800 }}>Tanggal</th>
+                      <th style={{ color: '#ffffff', fontSize: '11.5px', fontWeight: 800 }}>Gudang</th>
+                      <th style={{ color: '#ffffff', fontSize: '11.5px', fontWeight: 800 }}>Tujuan Outlet</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filteredIssues.slice(0, 4).map((gi) => (
+                      <tr key={gi.id} style={{ borderBottom: '1.5px solid #e2e8f0' }}>
                       <td style={{ color: '#0f172a', fontSize: '12.5px', fontWeight: 700 }}>{gi.gi_number}</td>
                       <td style={{ fontSize: '12.5px', color: '#475569', fontWeight: 600 }}>{new Date(gi.issue_date || Date.now()).toLocaleDateString('id-ID')}</td>
                       <td style={{ fontSize: '12.5px', color: '#0f172a', fontWeight: 700 }}>{gi.warehouse_code}</td>
@@ -1095,6 +1098,7 @@ const MasterDashboard = () => {
                 </tbody>
               </table>
             </div>
+          </div>
           </div>
         </div>
       ) : isMaster ? (
@@ -1217,7 +1221,7 @@ const MasterDashboard = () => {
           </div>
 
           {/* Riwayat Mutasi: Ringkasan In Terbaru & Ringkasan Out Terbaru */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '20px', marginBottom: '22px' }}>
+          <div className="dashboard-two-col-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: '20px', marginBottom: '22px' }}>
             {/* Ringkasan Penerimaan Barang Masuk (IN) */}
             <div className="card" style={{ padding: '0', overflow: 'hidden', border: '2px solid #0f172a', borderRadius: '14px', boxShadow: '0 4px 14px rgba(15, 23, 42, 0.08)' }}>
               <div style={{ padding: '14px 20px', borderBottom: '2.5px solid #d4af37', display: 'flex', alignItems: 'center', justifyContent: 'space-between', backgroundColor: '#0f172a' }}>

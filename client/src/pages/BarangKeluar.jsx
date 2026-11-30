@@ -319,7 +319,7 @@ const BarangKeluar = () => {
             </h3>
 
             {/* Add Item Form Row */}
-            <form onSubmit={handleAddItemToForm} style={{ display: 'grid', gridTemplateColumns: '2fr 0.8fr 1fr auto', gap: '10px', marginBottom: '16px' }}>
+            <form onSubmit={handleAddItemToForm} className="outbound-add-item-form" style={{ display: 'grid', gridTemplateColumns: '2fr 0.8fr 1fr auto', gap: '10px', marginBottom: '16px' }}>
               <div>
                 <label className="form-label-custom">Nama Item</label>
                 <div className="form-input-icon-wrapper" style={{ position: 'relative' }}>

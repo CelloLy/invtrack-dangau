@@ -227,7 +227,7 @@ const Login = () => {
 
       <div className="split-login-right">
         <div className="split-form-wrapper">
-          <div className="mobile-logo-wrap" style={{ display: 'none', marginBottom: '20px', textAlign: 'center' }}>
+          <div className="mobile-logo-wrap" style={{ marginBottom: '20px', textAlign: 'center' }}>
             <div style={{
               display: 'inline-flex',
               padding: '8px 16px',
@@ -235,7 +235,7 @@ const Login = () => {
               borderRadius: '12px',
               border: '1.5px solid rgba(212, 175, 55, 0.55)'
             }}>
-              <img src="/logo-dangau.jpg" alt="Logo Dangau" style={{ height: '32px', width: 'auto' }} />
+              <img src="/logo-dangau.jpg" alt="Logo Dangau" style={{ height: '36px', width: 'auto' }} />
             </div>
           </div>
           <h2 className="split-form-title">Inventori Dangau</h2>

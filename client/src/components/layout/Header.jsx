@@ -209,9 +209,8 @@ const Header = ({ title, onToggleSidebar }) => {
           >
             <Menu size={20} />
           </button>
-          {title ? (
-            <h2 className="header-page-title">{title}</h2>
-          ) : (
+          <h2 className="header-page-title">{title || 'Inventori Dangau'}</h2>
+          {!title && (
             <div className="header-search">
               <Search className="header-search-icon" />
               <input
@@ -237,16 +236,17 @@ const Header = ({ title, onToggleSidebar }) => {
             </div>
           )}
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#ffffff', padding: '5px 12px', borderRadius: '8px', border: '2px solid #0f172a', boxShadow: '0 2px 6px rgba(15, 23, 42, 0.06)' }}>
-            <Store size={15} color="#b8860b" />
+          <div className="warehouse-selector-wrapper">
+            <Store size={15} color="#b8860b" style={{ flexShrink: 0 }} />
             <select
-              style={{ border: 'none', background: 'transparent', fontSize: '12px', fontWeight: '800', color: '#0f172a', outline: 'none', cursor: 'pointer' }}
+              className="warehouse-selector-select"
               value={selectedWarehouse}
               onChange={(e) => setSelectedWarehouse(e.target.value)}
+              title="Pilih Gudang Operasional"
             >
-              <option value="ALL">Warehouse: All Warehouses</option>
-              <option value="1">Warehouse: Gudang Dangau</option>
-              <option value="2">Warehouse: Gudang White House</option>
+              <option value="ALL">Semua Gudang</option>
+              <option value="1">WH Dangau</option>
+              <option value="2">WH White House</option>
             </select>
           </div>
 

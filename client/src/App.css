@@ -1511,6 +1511,71 @@ button, input, select, textarea {
   display: none;
 }
 
+/* ==========================================================================
+   GLOBAL VIEWPORT & MOBILE RESPONSIVE OPTIMIZATIONS
+   ========================================================================== */
+
+html, body {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  position: relative;
+  -webkit-text-size-adjust: 100%;
+}
+
+#root {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+.main-wrapper {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+.content-body {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.warehouse-selector-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1.5px solid #0f172a;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+.warehouse-selector-select {
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 800;
+  color: #0f172a;
+  outline: none;
+  cursor: pointer;
+  max-width: 130px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 /* Tablets and Mobile Screens (<= 1024px) */
 @media (max-width: 1024px) {
   .mobile-hamburger-btn {
@@ -1554,57 +1619,70 @@ button, input, select, textarea {
   }
 
   /* Multi-column Grid Fallbacks */
-  .dashboard-main-grid {
-    grid-template-columns: 1fr !important;
-  }
-
-  .pr-main-grid {
-    grid-template-columns: 1fr !important;
-  }
-
-  .opname-grid {
+  .dashboard-main-grid,
+  .dashboard-two-col-grid,
+  .pr-main-grid,
+  .opname-grid,
+  .opname-header-grid {
     grid-template-columns: 1fr !important;
   }
 }
 
 /* Mobile Devices (<= 768px) */
 @media (max-width: 768px) {
+  html, body, #root, .app-shell, .main-wrapper, .content-body {
+    overflow-x: hidden !important;
+  }
+
   .top-header {
     height: 56px;
-    padding: 0 12px;
+    padding: 0 10px;
+    gap: 8px;
   }
 
   .header-left {
-    gap: 10px;
+    gap: 8px;
+    flex-shrink: 1;
+    min-width: 0;
   }
 
   .header-page-title {
-    font-size: 15px;
-    max-width: 140px;
+    font-size: 14px;
+    max-width: 135px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
   .header-search {
-    display: none;
+    display: none !important;
+  }
+
+  .header-actions {
+    gap: 6px;
+    flex-shrink: 0;
   }
 
   .user-info {
-    display: none;
+    display: none !important;
   }
 
-  .warehouse-selector-btn {
-    padding: 5px 8px;
+  .warehouse-selector-wrapper {
+    padding: 3px 6px;
+    max-width: 115px;
+  }
+
+  .warehouse-selector-select {
     font-size: 11px;
-    max-width: 130px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    max-width: 85px;
   }
 
   .content-body {
-    padding: 14px 10px;
+    padding: 12px 10px;
+  }
+
+  .card {
+    padding: 14px !important;
   }
 
   .page-header-block {
@@ -1630,6 +1708,39 @@ button, input, select, textarea {
     gap: 10px !important;
   }
 
+  .dashboard-main-grid,
+  .dashboard-two-col-grid,
+  .pr-main-grid,
+  .opname-grid,
+  .opname-header-grid,
+  .po-vendor-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
+  .outbound-add-item-form {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .outbound-add-item-form > div:first-child {
+    grid-column: span 2;
+  }
+
+  .outbound-add-item-form > button {
+    grid-column: span 2;
+  }
+
+  .table-toolbar {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+
+  .table-toolbar > div {
+    width: 100% !important;
+  }
+
   /* Purchase Order (PO) Form & Invoice Card */
   .po-invoice-card {
     padding: 16px 12px !important;
@@ -1643,7 +1754,7 @@ button, input, select, textarea {
     margin-bottom: 18px !important;
   }
 
-  .po-header-section > div:last-child {
+  .po-header-right {
     width: 100% !important;
   }
 
@@ -1652,23 +1763,30 @@ button, input, select, textarea {
     font-size: 24px !important;
   }
 
-  .po-vendor-grid {
-    grid-template-columns: 1fr !important;
+  .po-footer-section {
+    flex-direction: column !important;
     gap: 16px !important;
+  }
+
+  .po-footer-note,
+  .po-footer-total {
+    width: 100% !important;
+    min-width: 100% !important;
   }
 
   /* Table Horizontal Scrolling on Mobile */
   .table-responsive,
   .table-container {
-    width: 100%;
-    overflow-x: auto;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
     -webkit-overflow-scrolling: touch;
     margin-bottom: 12px;
   }
 
   .data-table,
   table {
-    min-width: 540px;
+    min-width: 500px;
   }
 
   /* Compact Action Buttons & Modals */
@@ -1679,6 +1797,11 @@ button, input, select, textarea {
     padding: 16px !important;
     max-height: 92vh;
     overflow-y: auto;
+  }
+
+  /* Prevent unwanted zoom on mobile Safari / Chrome */
+  input, select, textarea {
+    font-size: 16px !important;
   }
 }
 
@@ -1691,6 +1814,21 @@ button, input, select, textarea {
 
   .page-header-block {
     padding: 12px;
+  }
+
+  .header-page-title {
+    max-width: 105px;
+    font-size: 13px;
+  }
+
+  .warehouse-selector-wrapper {
+    max-width: 95px;
+    padding: 3px 4px;
+  }
+
+  .warehouse-selector-select {
+    max-width: 65px;
+    font-size: 10.5px;
   }
 
   .btn-primary,

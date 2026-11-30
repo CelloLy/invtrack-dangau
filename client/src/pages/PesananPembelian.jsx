@@ -574,7 +574,7 @@ const PesananPembelian = () => {
           </div>
 
           {/* Right Header: PURCHASE ORDER */}
-          <div style={{ width: '320px' }}>
+          <div className="po-header-right" style={{ width: '320px', maxWidth: '100%' }}>
             <h1 style={{ color: primaryBlue, fontSize: '32px', fontWeight: 800, textAlign: 'right', marginBottom: '16px', letterSpacing: '1px', marginTop: '10px' }}>
               PURCHASE ORDER
             </h1>
@@ -665,7 +665,8 @@ const PesananPembelian = () => {
         </datalist>
 
         {/* Line Items Table */}
-        <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '8px' }}>
+        <div className="table-responsive" style={{ width: '100%', overflowX: 'auto', WebkitOverflowScrolling: 'touch', marginBottom: '12px' }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '8px', minWidth: '580px' }}>
           <thead>
             <tr style={{ backgroundColor: darkBlue, color: '#fff', fontSize: '13px' }}>
               <th style={{ padding: '6px', width: '45px', textAlign: 'center', borderRight: '1px solid #fff' }}>No</th>
@@ -752,6 +753,7 @@ const PesananPembelian = () => {
             })}
           </tbody>
         </table>
+        </div>
 
         {/* Tombol Tambah Baris di Bawah Tabel */}
         <div className="no-print" style={{ marginBottom: '16px' }}>
@@ -781,10 +783,10 @@ const PesananPembelian = () => {
         </div>
 
         {/* Footer Area */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+        <div className="po-footer-section" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '16px' }}>
           
           {/* Notes Left */}
-          <div style={{ width: '50%' }}>
+          <div className="po-footer-note" style={{ width: '50%', minWidth: '260px', flex: 1 }}>
             <div style={{ backgroundColor: tealHeader, color: '#fff', padding: '4px 8px', fontWeight: 'bold', fontSize: '13px' }}>
               Note:
             </div>
