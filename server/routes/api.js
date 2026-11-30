@@ -18,9 +18,31 @@ const dashboardController = require('../controllers/dashboardController');
 const activityLogController = require('../controllers/activityLogController');
 const notificationController = require('../controllers/notificationController');
 
-// 0. Health Check
+// 0. Health Check & DB Diagnostics
 router.get('/health', (req, res) => {
   res.json({ status: 'OK', message: 'API is running' });
+});
+
+router.get('/test-db', async (req, res) => {
+  const db = require('../config/db');
+  const rawUrl = process.env.DATABASE_URL || 'NOT_SET';
+  const maskedUrl = rawUrl.replace(/:[^:@]+@/, ':****@');
+  try {
+    const result = await db.query('SELECT NOW() as time, count(*) as count FROM users');
+    res.json({
+      status: 'CONNECTED',
+      database: maskedUrl,
+      time: result.rows[0].time,
+      user_count: result.rows[0].count
+    });
+  } catch (err) {
+    res.status(500).json({
+      status: 'DB_ERROR',
+      database: maskedUrl,
+      error_message: err.message,
+      error_code: err.code
+    });
+  }
 });
 
 // 1. Auth & Visibility Routes
