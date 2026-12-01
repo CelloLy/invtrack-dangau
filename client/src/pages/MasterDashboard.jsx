@@ -50,9 +50,9 @@ const MasterDashboard = () => {
   const [invSearchQuery, setInvSearchQuery] = useState('');
   const [selectedItemDetail, setSelectedItemDetail] = useState(null);
 
-  const fetchDashboardData = async () => {
+  const fetchDashboardData = async (silent = false) => {
     try {
-      setLoading(true);
+      if (!silent) setLoading(true);
       const params = selectedWarehouse && selectedWarehouse !== 'ALL' ? { warehouse_id: selectedWarehouse } : {};
       const [dashRes, invRes] = await Promise.all([
         api.get('/dashboard/master', { params }),
@@ -2639,9 +2639,9 @@ const MasterDashboard = () => {
         onClose={() => setRejectModalItem(null)}
         prItem={rejectModalItem}
         onSuccess={({ prNum, sentWa, phone }) => {
-          setToastMsg(`Permintaan ${prNum} Ditolak${sentWa ? ` & WhatsApp ke ${phone} dibuka` : ''}.`);
-          fetchDashboardData();
-          setTimeout(() => setToastMsg(null), 4000);
+          setToastMsg(`Permintaan ${prNum} Ditolak${sentWa ? ` & siap kirim WhatsApp ke +${phone}` : ''}.`);
+          fetchDashboardData(true);
+          setTimeout(() => setToastMsg(null), 5000);
         }}
       />
 

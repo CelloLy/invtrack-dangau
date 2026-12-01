@@ -76,14 +76,14 @@ const RejectPRModal = ({ isOpen, onClose, prItem, onSuccess }) => {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    if (prItem) {
+    if (isOpen && prItem) {
       setReason(prItem.rejection_reason || '');
       setPhone(prItem.requester_phone || '+62 812-5509-8112');
       setErrorMsg(null);
       setSentResult(null);
       setCopied(false);
     }
-  }, [prItem]);
+  }, [prItem?.id, isOpen]);
 
   if (!isOpen || !prItem) return null;
 
