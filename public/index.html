@@ -2,15 +2,31 @@
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/logo-dangau.jpg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
     <title>Inventori Dangau - Dangau Kubu Raya</title>
     <!-- Google Fonts Inter, Outfit & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script type="module" crossorigin src="/assets/index-BvlQRupG.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BIPPry8x.css">
+    <script>
+      // Auto-recover once if stale cached HTML requests an outdated asset chunk
+      window.addEventListener('error', function (e) {
+        var target = e.target || e.srcElement;
+        if (target && (target.tagName === 'SCRIPT' || target.tagName === 'LINK')) {
+          var key = 'invtrack_asset_reload';
+          if (!sessionStorage.getItem(key)) {
+            sessionStorage.setItem(key, '1');
+            window.location.reload();
+          }
+        }
+      }, true);
+    </script>
+    <script type="module" crossorigin src="/assets/index-CqMV0MAZ.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BGdl9qhX.css">
   </head>
   <body>
     <div id="root"></div>

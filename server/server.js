@@ -71,11 +71,19 @@ const rootDist = path.join(__dirname, '../dist');
 const cwdDist = path.join(process.cwd(), 'dist');
 const clientDist = path.join(__dirname, '../client/dist');
 const clientDistPath = fs.existsSync(publicPath) ? publicPath : (fs.existsSync(rootDist) ? rootDist : (fs.existsSync(cwdDist) ? cwdDist : clientDist));
-app.use(express.static(clientDistPath));
+app.use(express.static(clientDistPath, {
+  setHeaders: (res, filePath) => {
+    if (filePath.endsWith('index.html')) {
+      res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    }
+  }
+}));
 
-// SPA Fallback for any client routes
+// SPA Fallback for any client routes (never intercept /api, /assets, or static file extensions)
 app.get('*', (req, res, next) => {
-  if (req.path.startsWith('/api')) return next();
+  if (req.path.startsWith('/api') || req.path.startsWith('/assets/') || /\.[a-zA-Z0-9]+$/.test(req.path)) {
+    return next();
+  }
   
   const possiblePaths = [
     path.join(publicPath, 'index.html'),
@@ -87,6 +95,7 @@ app.get('*', (req, res, next) => {
 
   for (const p of possiblePaths) {
     if (fs.existsSync(p)) {
+      res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
       return res.sendFile(p);
     }
   }
