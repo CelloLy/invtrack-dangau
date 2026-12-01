@@ -1050,6 +1050,41 @@ const PermintaanPembelian = () => {
                           <span>Tolak</span>
                         </button>
                       </div>
+                    ) : row.status === 'Ditolak' && (isAdmin || isMaster) ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const fullPr = requests.find(r => r.id === row.id) || row;
+                          setRejectModalItem({
+                            ...fullPr,
+                            id: row.id,
+                            pr_number: row.req_id,
+                            role: row.requester || fullPr.requester_name || 'Petugas Gudang',
+                            requester_phone: fullPr.requester_phone || '+62 812-5509-8112',
+                            warehouse_name: row.warehouse_name || fullPr.warehouse_name,
+                            date: row.date,
+                            status: 'Ditolak',
+                            items: fullPr.items || [{ item_name: row.item_name, quantity: row.qty }]
+                          });
+                        }}
+                        style={{
+                          backgroundColor: '#16a34a',
+                          color: '#ffffff',
+                          border: 'none',
+                          padding: '4px 10px',
+                          borderRadius: '6px',
+                          cursor: 'pointer',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '4px',
+                          fontSize: '11px',
+                          fontWeight: 700
+                        }}
+                        title="Kirim Pesan Penolakan via WhatsApp"
+                      >
+                        <Send size={11} />
+                        <span>Kirim WA</span>
+                      </button>
                     ) : (
                       <span style={{ fontSize: '11.5px', color: '#78716c', fontWeight: 500 }}>
                         {row.status === 'Menunggu' ? 'Menunggu Review' : 'Selesai'}

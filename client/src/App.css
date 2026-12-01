@@ -1797,6 +1797,14 @@ html, body {
     overflow-y: auto;
   }
 
+  .modal-content.modal-content-flex {
+    padding: 0 !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    max-height: 90vh !important;
+  }
+
   /* Prevent unwanted zoom on mobile Safari / Chrome */
   input, select, textarea {
     font-size: 16px !important;

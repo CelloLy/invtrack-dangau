@@ -18,7 +18,8 @@ import {
   Search,
   SlidersHorizontal,
   Printer,
-  Boxes
+  Boxes,
+  Send
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import MasterPrintReportModal from '../components/MasterPrintReportModal';
@@ -2124,6 +2125,28 @@ const MasterDashboard = () => {
                                 <span>Tolak</span>
                               </button>
                             </>
+                          ) : pr.status === 'Ditolak' ? (
+                            <button
+                              type="button"
+                              onClick={() => setRejectModalItem(pr)}
+                              style={{
+                                backgroundColor: '#16a34a',
+                                color: '#ffffff',
+                                border: 'none',
+                                padding: '5px 10px',
+                                borderRadius: '6px',
+                                fontSize: '11px',
+                                fontWeight: 700,
+                                cursor: 'pointer',
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '4px'
+                              }}
+                              title="Kirim / Kirim Ulang Pesan Penolakan via WhatsApp"
+                            >
+                              <Send size={11} />
+                              <span>Kirim WA</span>
+                            </button>
                           ) : (
                             <span style={{ fontSize: '11.5px', color: '#64748b', fontStyle: 'italic' }}>
                               Telah Diproses
@@ -2381,7 +2404,8 @@ const MasterDashboard = () => {
                 Daftar Rincian Barang yang Diajukan
               </h4>
 
-              <table className="outbound-items-table" style={{ marginBottom: '16px' }}>
+              <div style={{ width: '100%', overflowX: 'auto', marginBottom: '16px' }}>
+                <table className="outbound-items-table" style={{ marginBottom: 0 }}>
                 <thead>
                   <tr>
                     <th>No</th>
@@ -2419,6 +2443,7 @@ const MasterDashboard = () => {
                   )}
                 </tbody>
               </table>
+              </div>
 
               {/* Notes */}
               <div style={{ backgroundColor: '#f1f5f9', padding: '12px', borderRadius: '6px', fontSize: '12.5px', color: '#475569' }}>
@@ -2477,6 +2502,32 @@ const MasterDashboard = () => {
                       <span>Setujui Permintaan</span>
                     </button>
                   </div>
+                )}
+                {reviewModalItem.status === 'Ditolak' && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const prToReject = reviewModalItem;
+                      setReviewModalItem(null);
+                      setRejectModalItem(prToReject);
+                    }}
+                    style={{
+                      backgroundColor: '#16a34a',
+                      color: '#ffffff',
+                      border: 'none',
+                      padding: '8px 14px',
+                      borderRadius: '6px',
+                      fontSize: '12px',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '5px'
+                    }}
+                  >
+                    <Send size={13} />
+                    <span>Kirim Pesan WA</span>
+                  </button>
                 )}
               </div>
               <button
