@@ -778,7 +778,7 @@ const PesananPembelian = () => {
             onMouseOut={e => { e.currentTarget.style.backgroundColor = '#f8fafc'; e.currentTarget.style.borderColor = '#94a3b8'; }}
           >
             <Plus size={15} color="#2563eb" />
-            <span>+ Tambah Baris Barang</span>
+            <span>Tambah Baris Barang</span>
           </button>
         </div>
 

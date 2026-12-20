@@ -735,7 +735,7 @@ const InformasiStock = () => {
             title="Tambah jenis barang baru ke inventori"
           >
             <Plus size={16} />
-            <span>+ Tambah Barang</span>
+            <span>Tambah Barang</span>
           </button>
 
           {/* Tombol Ekspor ke Excel (.xlsx) */}

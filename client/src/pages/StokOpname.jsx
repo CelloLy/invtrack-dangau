@@ -942,7 +942,7 @@ const StokOpname = () => {
           }}
         >
           <Plus size={16} />
-          <span>+ Input Stock Opname</span>
+          <span>Input Stock Opname</span>
         </button>
       </div>
 

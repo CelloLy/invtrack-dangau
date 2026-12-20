@@ -724,7 +724,7 @@ const PermintaanPembelian = () => {
                   onMouseOut={e => { e.currentTarget.style.backgroundColor = '#ffffff'; e.currentTarget.style.borderColor = '#0f172a'; }}
                 >
                   <Plus size={14} color="#b8860b" strokeWidth={2.5} />
-                  <span>+ Tambah Barang Lagi</span>
+                  <span>Tambah Barang Lagi</span>
                 </button>
               </div>
 

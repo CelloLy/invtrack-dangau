@@ -97,7 +97,7 @@ const MasterData = () => {
         {activeTab === 'items' && (
           <button onClick={() => setShowItemModal(true)} className="btn btn-primary">
             <Plus size={18} />
-            <span>+ Tambah Barang Baru</span>
+            <span>Tambah Barang Baru</span>
           </button>
         )}
       </div>
